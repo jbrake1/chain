@@ -1,0 +1,26 @@
+{
+  "manifest_version": 3,
+  "name": "Wishing Well Review Extractor",
+  "version": "1.0.1",
+  "description": "Extract reviews from Yelp, TripAdvisor, and Google",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "downloads"
+  ],
+  "action": {
+    "default_icon": {
+      "16": "icon16.png",
+      "48": "icon48.png",
+      "128": "icon128.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "icons": {
+    "16": "icon16.png",
+    "48": "icon48.png",
+    "128": "icon128.png"
+  }
+}
