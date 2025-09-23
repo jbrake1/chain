@@ -1,0 +1,921 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wishing Well Coffee - Beyond the Bean | North Shore Kauai</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;700&family=Open+Sans:wght@300;400;600;700&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Open Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            line-height: 1.6;
+            background: linear-gradient(135deg, #00a8cc 0%, #0077be 50%, #005f9e 100%);
+            min-height: 100vh;
+            padding: 20px;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image:
+                radial-gradient(circle at 20% 80%, rgba(255, 183, 77, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(129, 236, 236, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 40% 40%, rgba(255, 234, 167, 0.05) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        header {
+            text-align: center;
+            padding: 50px 20px 40px;
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.98) 0%, rgba(255, 251, 235, 0.95) 100%);
+            border-radius: 25px;
+            margin-bottom: 40px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: '🌺';
+            position: absolute;
+            top: 15px;
+            left: 30px;
+            font-size: 2em;
+            opacity: 0.7;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        header::after {
+            content: '🌴';
+            position: absolute;
+            top: 15px;
+            right: 30px;
+            font-size: 2em;
+            opacity: 0.7;
+            animation: float 3s ease-in-out infinite 0.5s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .logo-section {
+            margin-bottom: 20px;
+        }
+
+        .logo-text {
+            font-family: 'Comfortaa', cursive;
+            font-size: 1.2em;
+            font-weight: 700;
+            color: #0077be;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        h1 {
+            font-family: 'Comfortaa', cursive;
+            font-size: 3.2em;
+            background: linear-gradient(135deg, #00a8cc 0%, #0077be 50%, #ff6b6b 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .subtitle {
+            font-size: 1.1em;
+            color: #0077be;
+            font-weight: 400;
+            font-style: italic;
+            margin-top: 10px;
+        }
+
+        .location-tag {
+            display: inline-block;
+            background: linear-gradient(135deg, #ff6b6b 0%, #ffd93d 100%);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 25px;
+            font-size: 0.9em;
+            font-weight: 600;
+            margin-top: 15px;
+            box-shadow: 0 5px 15px rgba(255, 107, 107, 0.3);
+        }
+
+        .filters {
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.98) 0%, rgba(255, 251, 235, 0.95) 100%);
+            padding: 25px;
+            border-radius: 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            align-items: center;
+            border: 2px solid rgba(0, 168, 204, 0.1);
+        }
+
+        .filter-group {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .filter-group label {
+            font-size: 0.9em;
+            color: #0077be;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        select, input[type="range"] {
+            padding: 8px 12px;
+            border: 2px solid #81ecec;
+            border-radius: 10px;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            background: rgba(129, 236, 236, 0.05);
+        }
+
+        select:hover, select:focus {
+            border-color: #00a8cc;
+            outline: none;
+            background: rgba(129, 236, 236, 0.1);
+        }
+
+        .drinks-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .drink-card {
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.98) 0%, rgba(255, 251, 235, 0.95) 100%);
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            border: 2px solid rgba(129, 236, 236, 0.2);
+        }
+
+        .drink-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, #00a8cc 0%, #81ecec 50%, #ffd93d 100%);
+        }
+
+        .drink-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+        }
+
+        .drink-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 15px;
+        }
+
+        .drink-name {
+            font-size: 1.5em;
+            font-weight: 700;
+            color: #333;
+        }
+
+        .drink-type {
+            background: linear-gradient(135deg, #00a8cc 0%, #0077be 100%);
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: 600;
+            box-shadow: 0 3px 10px rgba(0, 119, 190, 0.3);
+        }
+
+        .quick-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin: 20px 0;
+            padding: 15px;
+            background: linear-gradient(145deg, rgba(129, 236, 236, 0.08) 0%, rgba(255, 234, 167, 0.08) 100%);
+            border-radius: 12px;
+            border: 1px solid rgba(129, 236, 236, 0.2);
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 1.3em;
+            font-weight: 700;
+            color: #0077be;
+        }
+
+        .stat-label {
+            font-size: 0.85em;
+            color: #666;
+            margin-top: 2px;
+        }
+
+        .ingredients {
+            margin: 20px 0;
+        }
+
+        .ingredients-title {
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 8px;
+        }
+
+        .ingredient-item {
+            display: inline-block;
+            background: linear-gradient(135deg, rgba(129, 236, 236, 0.2) 0%, rgba(129, 236, 236, 0.1) 100%);
+            color: #0077be;
+            padding: 4px 10px;
+            border-radius: 15px;
+            margin: 4px;
+            font-size: 0.9em;
+            border: 1px solid rgba(129, 236, 236, 0.3);
+        }
+
+        .equipment {
+            margin: 20px 0;
+        }
+
+        .equipment-title {
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 8px;
+        }
+
+        .equipment-item {
+            display: inline-block;
+            background: linear-gradient(135deg, rgba(255, 234, 167, 0.3) 0%, rgba(255, 183, 77, 0.2) 100%);
+            color: #ff6b6b;
+            padding: 4px 10px;
+            border-radius: 15px;
+            margin: 4px;
+            font-size: 0.9em;
+            border: 1px solid rgba(255, 183, 77, 0.3);
+        }
+
+        .benefits {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        .benefit-item {
+            display: flex;
+            align-items: center;
+            margin: 8px 0;
+            font-size: 0.95em;
+            color: #555;
+        }
+
+        .benefit-item::before {
+            content: '🌺';
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            margin-right: 10px;
+            font-size: 0.9em;
+        }
+
+        .summary-section {
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.98) 0%, rgba(255, 251, 235, 0.95) 100%);
+            padding: 40px;
+            border-radius: 25px;
+            margin-top: 40px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            border: 2px solid rgba(129, 236, 236, 0.2);
+            position: relative;
+        }
+
+        .summary-section::before {
+            content: '🌊';
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            font-size: 2em;
+            opacity: 0.3;
+        }
+
+        .summary-title {
+            font-family: 'Comfortaa', cursive;
+            font-size: 2em;
+            background: linear-gradient(135deg, #00a8cc 0%, #0077be 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .summary-card {
+            background: linear-gradient(135deg, #00a8cc 0%, #0077be 50%, #005f9e 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 8px 20px rgba(0, 119, 190, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .summary-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+            animation: shimmer 3s ease-in-out infinite;
+        }
+
+        @keyframes shimmer {
+            0%, 100% { transform: rotate(0deg); }
+            50% { transform: rotate(180deg); }
+        }
+
+        .summary-value {
+            font-size: 2em;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .summary-label {
+            font-size: 0.9em;
+            opacity: 0.9;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2em;
+            }
+
+            .drinks-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .quick-stats {
+                grid-template-columns: 1fr;
+            }
+
+            .filters {
+                flex-direction: column;
+                align-items: stretch;
+            }
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .caffeine-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: linear-gradient(135deg, #81ecec 0%, #00a8cc 100%);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.8em;
+            font-weight: 600;
+            box-shadow: 0 3px 10px rgba(129, 236, 236, 0.4);
+        }
+
+        .caffeine-badge.no-caffeine {
+            background: linear-gradient(135deg, #ffd93d 0%, #ff6b6b 100%);
+        }
+
+        .price-range {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        #priceValue {
+            font-weight: 600;
+            color: #00a8cc;
+            min-width: 50px;
+        }
+
+        .aloha-message {
+            text-align: center;
+            padding: 15px;
+            background: linear-gradient(135deg, rgba(255, 183, 77, 0.1) 0%, rgba(255, 234, 167, 0.1) 100%);
+            border-radius: 15px;
+            margin-bottom: 30px;
+            border: 2px solid rgba(255, 183, 77, 0.2);
+            font-style: italic;
+            color: #0077be;
+        }
+
+        .wave-divider {
+            height: 60px;
+            width: 100%;
+            background: url('data:image/svg+xml;utf8,<svg viewBox="0 0 1200 120" xmlns="http://www.w3.org/2000/svg"><path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z" fill="%2381ecec" opacity="0.3"/></svg>') no-repeat;
+            background-size: cover;
+            margin: 30px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo-section">
+                <div class="logo-text">Wishing Well Coffee & Shave Ice</div>
+            </div>
+            <h1>🌺 Beyond the Bean 🥥</h1>
+            <p class="subtitle">Amazing Morning Beverages from the Garden Isle</p>
+            <div class="location-tag">📍 North Shore Kauai - Est. 1984</div>
+        </header>
+
+        <div class="aloha-message">
+            🌴 <strong>Aloha Team!</strong> From our ohana to yours - discover morning beverages that capture the spirit of Kauai 🌊
+        </div>
+
+        <div class="filters">
+            <div class="filter-group">
+                <label for="typeFilter">Beverage Type</label>
+                <select id="typeFilter">
+                    <option value="all">All Types</option>
+                    <option value="tea">Tea-Based</option>
+                    <option value="superfood">Superfood</option>
+                    <option value="specialty">Specialty</option>
+                    <option value="hybrid">Hybrid</option>
+                </select>
+            </div>
+
+            <div class="filter-group">
+                <label for="caffeineFilter">Caffeine Content</label>
+                <select id="caffeineFilter">
+                    <option value="all">All Levels</option>
+                    <option value="none">Caffeine-Free</option>
+                    <option value="low">Low (< 50mg)</option>
+                    <option value="medium">Medium (50-100mg)</option>
+                    <option value="high">High (> 100mg)</option>
+                </select>
+            </div>
+
+            <div class="filter-group">
+                <label for="timeFilter">Prep Time</label>
+                <select id="timeFilter">
+                    <option value="all">Any Time</option>
+                    <option value="quick">Quick (< 5 min)</option>
+                    <option value="moderate">Moderate (5-10 min)</option>
+                    <option value="leisurely">Leisurely (> 10 min)</option>
+                </select>
+            </div>
+
+            <div class="filter-group">
+                <label for="priceFilter">Max Price</label>
+                <div class="price-range">
+                    <input type="range" id="priceFilter" min="0" max="20" value="20" step="1">
+                    <span id="priceValue">$20</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="drinks-grid" id="drinksGrid">
+            <!-- Drink cards will be inserted here by JavaScript -->
+        </div>
+
+        <div class="wave-divider"></div>
+
+        <div class="summary-section">
+            <h2 class="summary-title">🏄 Team Quick Stats</h2>
+            <div class="summary-grid">
+                <div class="summary-card">
+                    <div class="summary-value" id="totalDrinks">0</div>
+                    <div class="summary-label">Total Options</div>
+                </div>
+                <div class="summary-card">
+                    <div class="summary-value" id="avgPrice">$0</div>
+                    <div class="summary-label">Average Price</div>
+                </div>
+                <div class="summary-card">
+                    <div class="summary-value" id="avgTime">0 min</div>
+                    <div class="summary-label">Avg Prep Time</div>
+                </div>
+                <div class="summary-card">
+                    <div class="summary-value" id="caffeineFreePct">0%</div>
+                    <div class="summary-label">Caffeine-Free</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const drinks = [
+            {
+                name: "Matcha Latte",
+                type: "tea",
+                caffeine: 70,
+                caffeineLevel: "medium",
+                price: 6,
+                time: 5,
+                timeCategory: "quick",
+                ingredients: ["Ceremonial grade matcha", "Oat milk or coconut milk", "Local honey (optional)"],
+                equipment: ["Bamboo whisk or frother", "Sifter", "Bowl or cup"],
+                benefits: [
+                    "4-6 hours sustained island energy",
+                    "L-theanine for calm aloha focus",
+                    "High in antioxidants",
+                    "No coffee jitters or crash"
+                ],
+                description: "Premium ceremonial grade matcha - a Wishing Well specialty loved by locals"
+            },
+            {
+                name: "Golden Milk Latte",
+                type: "specialty",
+                caffeine: 0,
+                caffeineLevel: "none",
+                price: 5,
+                time: 8,
+                timeCategory: "moderate",
+                ingredients: ["Hawaiian turmeric", "Fresh ginger", "Cinnamon", "Black pepper", "Coconut milk", "Kauai honey"],
+                equipment: ["Saucepan", "Whisk", "Strainer"],
+                benefits: [
+                    "Anti-inflammatory island healing",
+                    "Immune system support",
+                    "Caffeine-free sunset energy",
+                    "Perfect for pau hana (after work)"
+                ],
+                description: "Our signature turmeric latte with locally sourced ingredients from Kauai farms"
+            },
+            {
+                name: "Açaí Bowl",
+                type: "superfood",
+                caffeine: 45,
+                caffeineLevel: "low",
+                price: 12,
+                time: 10,
+                timeCategory: "moderate",
+                ingredients: ["Organic Sambazon açaí", "Apple banana", "Local tropical fruits", "House-made granola", "Kauai honey", "Coconut flakes"],
+                equipment: ["Vitamix blender", "Coconut bowl", "Wooden spoons"],
+                benefits: [
+                    "Complete island breakfast",
+                    "Antioxidant powerhouse",
+                    "Fuels morning surf sessions",
+                    "Most photographed item on our menu"
+                ],
+                description: "The Wishing Well famous açaí bowl - a North Shore tradition since 2010"
+            },
+            {
+                name: "Chai Tea Latte",
+                type: "tea",
+                caffeine: 50,
+                caffeineLevel: "medium",
+                price: 5,
+                time: 10,
+                timeCategory: "moderate",
+                ingredients: ["Black tea", "Cardamom", "Cinnamon", "Ginger", "Cloves", "Milk", "Honey"],
+                equipment: ["Saucepan", "Strainer", "Mortar & pestle (optional)"],
+                benefits: [
+                    "Digestive support from spices",
+                    "Moderate caffeine boost",
+                    "Rich, warming flavor",
+                    "Customizable sweetness"
+                ],
+                description: "Aromatic spiced tea with moderate caffeine and digestive benefits"
+            },
+            {
+                name: "Mushroom Coffee",
+                type: "hybrid",
+                caffeine: 95,
+                caffeineLevel: "medium",
+                price: 8,
+                time: 5,
+                timeCategory: "quick",
+                ingredients: ["Coffee", "Lion's Mane powder", "Chaga powder", "MCT oil (optional)"],
+                equipment: ["Coffee maker", "Frother or blender"],
+                benefits: [
+                    "Enhanced focus from Lion's Mane",
+                    "Immune support from Chaga",
+                    "Reduced coffee acidity",
+                    "Cognitive enhancement"
+                ],
+                description: "Coffee enhanced with functional mushrooms for focus and immunity"
+            },
+            {
+                name: "Yerba Mate",
+                type: "tea",
+                caffeine: 85,
+                caffeineLevel: "medium",
+                price: 4,
+                time: 5,
+                timeCategory: "quick",
+                ingredients: ["Yerba mate leaves", "Hot water", "Optional: lemon, mint"],
+                equipment: ["Gourd and bombilla (traditional)", "Or French press", "Or tea infuser"],
+                benefits: [
+                    "Smooth energy without crash",
+                    "Mental clarity",
+                    "Rich in vitamins and minerals",
+                    "Social drinking tradition"
+                ],
+                description: "South American energizing tea with smooth, sustained energy"
+            },
+            {
+                name: "Beetroot Latte",
+                type: "superfood",
+                caffeine: 0,
+                caffeineLevel: "none",
+                price: 6,
+                time: 10,
+                timeCategory: "moderate",
+                ingredients: ["Beetroot powder", "Oat milk", "Vanilla", "Maple syrup", "Cinnamon"],
+                equipment: ["Saucepan", "Whisk", "Frother"],
+                benefits: [
+                    "Nitric oxide for blood flow",
+                    "Natural energy boost",
+                    "Beautiful pink color",
+                    "Athletic performance support"
+                ],
+                description: "Vibrant pink latte that boosts athletic performance naturally"
+            },
+            {
+                name: "Island Kombucha",
+                type: "specialty",
+                caffeine: 15,
+                caffeineLevel: "low",
+                price: 5,
+                time: 2,
+                timeCategory: "quick",
+                ingredients: ["Local kombucha", "Lilikoi or guava flavor", "Fresh mint (optional)"],
+                equipment: ["None - on tap ready to serve"],
+                benefits: [
+                    "Probiotic gut health",
+                    "Natural island effervescence",
+                    "Locally fermented on Kauai",
+                    "Tropical flavor profiles"
+                ],
+                description: "Locally crafted kombucha featuring tropical Kauai flavors"
+            },
+            {
+                name: "Chia Fresca",
+                type: "superfood",
+                caffeine: 0,
+                caffeineLevel: "none",
+                price: 3,
+                time: 15,
+                timeCategory: "leisurely",
+                ingredients: ["Chia seeds", "Water or coconut water", "Lime juice", "Honey"],
+                equipment: ["Glass or jar", "Spoon"],
+                benefits: [
+                    "Omega-3 fatty acids",
+                    "Sustained energy from protein",
+                    "Hydration boost",
+                    "Fiber for satiety"
+                ],
+                description: "Ancient Aztec energy drink with omega-3s and sustained energy"
+            },
+            {
+                name: "Dandelion Root Coffee",
+                type: "specialty",
+                caffeine: 0,
+                caffeineLevel: "none",
+                price: 4,
+                time: 8,
+                timeCategory: "moderate",
+                ingredients: ["Roasted dandelion root", "Hot water", "Optional: milk, sweetener"],
+                equipment: ["French press or pour-over", "Kettle"],
+                benefits: [
+                    "Liver detoxification support",
+                    "Coffee-like taste without caffeine",
+                    "Prebiotic properties",
+                    "Natural diuretic"
+                ],
+                description: "Coffee alternative that supports liver health with zero caffeine"
+            },
+            {
+                name: "Coffee Shave Ice Special",
+                type: "hybrid",
+                caffeine: 150,
+                caffeineLevel: "high",
+                price: 8,
+                time: 5,
+                timeCategory: "quick",
+                ingredients: ["Kauai coffee concentrate", "Shaved ice", "Coconut cream", "Mac nut syrup"],
+                equipment: ["Shave ice machine", "Serving bowl"],
+                benefits: [
+                    "Coffee + shave ice innovation",
+                    "Perfect for hot Kauai mornings",
+                    "Unique to Wishing Well",
+                    "Refreshing caffeine boost"
+                ],
+                description: "Our famous creation - where coffee meets shave ice magic!"
+            },
+            {
+                name: "Cacao Ceremonial Drink",
+                type: "specialty",
+                caffeine: 20,
+                caffeineLevel: "low",
+                price: 7,
+                time: 10,
+                timeCategory: "moderate",
+                ingredients: ["Raw cacao", "Hot water", "Cayenne", "Cinnamon", "Vanilla"],
+                equipment: ["Saucepan", "Whisk", "Mug"],
+                benefits: [
+                    "Theobromine for gentle energy",
+                    "Mood enhancement",
+                    "Heart-opening properties",
+                    "Rich in magnesium"
+                ],
+                description: "Ancient ceremonial drink for mood enhancement and gentle energy"
+            },
+            {
+                name: "Green Smoothie Bowl",
+                type: "superfood",
+                caffeine: 0,
+                caffeineLevel: "none",
+                price: 8,
+                time: 8,
+                timeCategory: "moderate",
+                ingredients: ["Spinach", "Banana", "Mango", "Protein powder", "Almond milk", "Toppings"],
+                equipment: ["High-speed blender", "Bowl", "Spoons"],
+                benefits: [
+                    "Complete nutrition",
+                    "Iron and B vitamins for energy",
+                    "Customizable protein content",
+                    "Filling breakfast option"
+                ],
+                description: "Nutrient-dense breakfast bowl packed with vitamins and minerals"
+            }
+        ];
+
+        function createDrinkCard(drink) {
+            const caffeineClass = drink.caffeine === 0 ? 'no-caffeine' : '';
+            const caffeineBadgeText = drink.caffeine === 0 ? 'Caffeine-Free' : `${drink.caffeine}mg caffeine`;
+
+            return `
+                <div class="drink-card" data-type="${drink.type}" data-caffeine="${drink.caffeineLevel}"
+                     data-time="${drink.timeCategory}" data-price="${drink.price}">
+                    <div class="caffeine-badge ${caffeineClass}">${caffeineBadgeText}</div>
+                    <div class="drink-header">
+                        <h3 class="drink-name">${drink.name}</h3>
+                        <span class="drink-type">${drink.type}</span>
+                    </div>
+
+                    <p style="color: #666; margin-bottom: 15px; font-size: 0.95em;">${drink.description}</p>
+
+                    <div class="quick-stats">
+                        <div class="stat">
+                            <div class="stat-value">$${drink.price}</div>
+                            <div class="stat-label">Est. Cost</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value">${drink.time}min</div>
+                            <div class="stat-label">Prep Time</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value">${drink.caffeine}mg</div>
+                            <div class="stat-label">Caffeine</div>
+                        </div>
+                    </div>
+
+                    <div class="ingredients">
+                        <div class="ingredients-title">Ingredients:</div>
+                        ${drink.ingredients.map(ing => `<span class="ingredient-item">${ing}</span>`).join('')}
+                    </div>
+
+                    <div class="equipment">
+                        <div class="equipment-title">Equipment Needed:</div>
+                        ${drink.equipment.map(eq => `<span class="equipment-item">${eq}</span>`).join('')}
+                    </div>
+
+                    <div class="benefits">
+                        ${drink.benefits.map(benefit => `
+                            <div class="benefit-item">${benefit}</div>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderDrinks() {
+            const grid = document.getElementById('drinksGrid');
+            grid.innerHTML = drinks.map(drink => createDrinkCard(drink)).join('');
+            updateSummary();
+        }
+
+        function updateSummary() {
+            const visibleCards = document.querySelectorAll('.drink-card:not(.hidden)');
+            const visibleDrinks = Array.from(visibleCards).map(card => {
+                const price = parseInt(card.dataset.price);
+                const caffeine = drinks.find(d => d.price === price).caffeine;
+                const time = drinks.find(d => d.price === price).time;
+                return { price, caffeine, time };
+            });
+
+            document.getElementById('totalDrinks').textContent = visibleDrinks.length;
+
+            if (visibleDrinks.length > 0) {
+                const avgPrice = visibleDrinks.reduce((sum, d) => sum + d.price, 0) / visibleDrinks.length;
+                document.getElementById('avgPrice').textContent = `$${avgPrice.toFixed(2)}`;
+
+                const avgTime = visibleDrinks.reduce((sum, d) => sum + d.time, 0) / visibleDrinks.length;
+                document.getElementById('avgTime').textContent = `${Math.round(avgTime)} min`;
+
+                const caffeineFreeDrinks = visibleDrinks.filter(d => d.caffeine === 0).length;
+                const caffeineFreePct = (caffeineFreeDrinks / visibleDrinks.length * 100).toFixed(0);
+                document.getElementById('caffeineFreePct').textContent = `${caffeineFreePct}%`;
+            } else {
+                document.getElementById('avgPrice').textContent = '$0';
+                document.getElementById('avgTime').textContent = '0 min';
+                document.getElementById('caffeineFreePct').textContent = '0%';
+            }
+        }
+
+        function filterDrinks() {
+            const typeFilter = document.getElementById('typeFilter').value;
+            const caffeineFilter = document.getElementById('caffeineFilter').value;
+            const timeFilter = document.getElementById('timeFilter').value;
+            const priceFilter = parseInt(document.getElementById('priceFilter').value);
+
+            const cards = document.querySelectorAll('.drink-card');
+
+            cards.forEach(card => {
+                const matchesType = typeFilter === 'all' || card.dataset.type === typeFilter;
+                const matchesCaffeine = caffeineFilter === 'all' || card.dataset.caffeine === caffeineFilter;
+                const matchesTime = timeFilter === 'all' || card.dataset.time === timeFilter;
+                const matchesPrice = parseInt(card.dataset.price) <= priceFilter;
+
+                if (matchesType && matchesCaffeine && matchesTime && matchesPrice) {
+                    card.classList.remove('hidden');
+                } else {
+                    card.classList.add('hidden');
+                }
+            });
+
+            updateSummary();
+        }
+
+        // Event listeners
+        document.getElementById('typeFilter').addEventListener('change', filterDrinks);
+        document.getElementById('caffeineFilter').addEventListener('change', filterDrinks);
+        document.getElementById('timeFilter').addEventListener('change', filterDrinks);
+        document.getElementById('priceFilter').addEventListener('input', (e) => {
+            document.getElementById('priceValue').textContent = `$${e.target.value}`;
+            filterDrinks();
+        });
+
+        // Initial render
+        renderDrinks();
+
+        // Add click animation to cards
+        document.addEventListener('click', (e) => {
+            const card = e.target.closest('.drink-card');
+            if (card) {
+                card.style.transform = 'scale(0.98)';
+                setTimeout(() => {
+                    card.style.transform = '';
+                }, 150);
+            }
+        });
+    </script>
+</body>
+</html>
