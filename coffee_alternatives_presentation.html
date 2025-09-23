@@ -567,7 +567,8 @@
                     "High in antioxidants",
                     "No coffee jitters or crash"
                 ],
-                description: "Premium ceremonial grade matcha - a Wishing Well specialty loved by locals"
+                description: "Premium ceremonial grade matcha - a Wishing Well specialty loved by locals",
+                research: "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6836118/"
             },
             {
                 name: "Golden Milk Latte",
@@ -585,7 +586,8 @@
                     "Caffeine-free sunset energy",
                     "Perfect for pau hana (after work)"
                 ],
-                description: "Our signature turmeric latte with locally sourced ingredients from Kauai farms"
+                description: "Our signature turmeric latte with locally sourced ingredients from Kauai farms",
+                research: "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5664031/"
             },
             {
                 name: "Açaí Bowl",
@@ -603,7 +605,8 @@
                     "Fuels morning surf sessions",
                     "Most photographed item on our menu"
                 ],
-                description: "The Wishing Well famous açaí bowl - a North Shore tradition since 2010"
+                description: "The Wishing Well famous açaí bowl - a North Shore tradition since 2010",
+                research: "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3249911/"
             },
             {
                 name: "Chai Tea Latte",
@@ -747,7 +750,8 @@
                     "Unique to Wishing Well",
                     "Refreshing caffeine boost"
                 ],
-                description: "Our famous creation - where coffee meets shave ice magic!"
+                description: "Our famous creation - where coffee meets shave ice magic!",
+                research: null
             },
             {
                 name: "Cacao Ceremonial Drink",
@@ -800,7 +804,10 @@
                         <span class="drink-type">${drink.type}</span>
                     </div>
 
-                    <p style="color: #666; margin-bottom: 15px; font-size: 0.95em;">${drink.description}</p>
+                    <p style="color: #666; margin-bottom: 15px; font-size: 0.95em;">
+                        ${drink.description}
+                        ${drink.research ? `<a href="${drink.research}" target="_blank" style="color: #0077be; text-decoration: none; font-size: 0.85em;"> [Research 🔗]</a>` : ''}
+                    </p>
 
                     <div class="quick-stats">
                         <div class="stat">
