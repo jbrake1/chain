@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Common Ground — Tend the land in common</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#FFFEF8; --card:#FFFFFF; --ink:#1C1813; --greige:#D8D3BE;
+    --olive:#72693F; --bark-olive:#5A471C; --bark:#3E2E1B;
+    --terracotta:#B0552F; --terracotta-deep:#934324;
+    --sage:#A6A269; --sage-light:#CECB7F;
+    --serif:'Fraunces',Georgia,serif; --sans:'Hanken Grotesk',system-ui,sans-serif;
+    --radius:14px;
+    --shadow:0 1px 2px rgba(28,24,19,.05), 0 10px 30px rgba(28,24,19,.07);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:var(--sans); color:var(--ink); background:var(--cream);
+    line-height:1.6; -webkit-font-smoothing:antialiased; position:relative; overflow-x:hidden;
+  }
+  /* faint topographic + paper atmosphere, behind everything */
+  .bg{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.5}
+  .bg svg{width:100%;height:100%}
+  .grain{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.035;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+  .wrap{position:relative;z-index:1;max-width:1080px;margin:0 auto;padding:0 28px}
+
+  /* nav */
+  header{position:relative;z-index:2;padding:30px 0 10px}
+  .nav{display:flex;align-items:center;justify-content:space-between;gap:16px}
+  .mark{font-family:var(--serif);font-weight:600;font-size:1.45rem;color:var(--bark-olive);letter-spacing:-.01em}
+  .mark small{display:block;font-family:var(--sans);font-weight:500;font-size:.68rem;letter-spacing:.16em;
+    text-transform:uppercase;color:var(--olive);margin-top:2px}
+  .nav-cta{display:flex;gap:10px;align-items:center}
+
+  /* buttons */
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;
+    padding:0 24px;border-radius:var(--radius);font-family:var(--sans);font-weight:500;font-size:1rem;
+    cursor:pointer;border:1px solid transparent;text-decoration:none;transition:.18s ease;white-space:nowrap}
+  .btn-primary{background:var(--terracotta);color:var(--cream)}
+  .btn-primary:hover{background:var(--terracotta-deep);transform:translateY(-1px)}
+  .btn-outline{background:transparent;color:var(--ink);border-color:var(--greige)}
+  .btn-outline:hover{border-color:var(--olive);background:#fff;transform:translateY(-1px)}
+  .btn-ghost{background:transparent;color:var(--bark-olive);min-height:auto;padding:8px 4px;font-weight:500}
+  .btn-ghost:hover{color:var(--terracotta)}
+
+  /* hero */
+  .hero{padding:72px 0 40px;display:grid;grid-template-columns:1.25fr .75fr;gap:40px;align-items:center}
+  .eyebrow{font-size:.78rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--terracotta);margin-bottom:22px}
+  h1{font-family:var(--serif);font-weight:500;font-size:clamp(2.6rem,6vw,4.4rem);line-height:1.04;
+    letter-spacing:-.02em;color:var(--ink);margin-bottom:22px}
+  h1 em{font-style:italic;color:var(--bark-olive)}
+  .lede{font-size:1.18rem;color:#3a352c;max-width:34ch;margin-bottom:32px}
+  .hero-cta{display:flex;gap:14px;flex-wrap:wrap}
+  .botanical{justify-self:center}
+  .botanical svg{width:100%;max-width:300px;height:auto}
+
+  /* feature strip */
+  .strip{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;padding:30px 0 60px;border-top:1px solid var(--greige);margin-top:24px}
+  .feat h3{font-family:var(--serif);font-weight:500;font-size:1.18rem;margin:14px 0 6px;color:var(--bark-olive)}
+  .feat p{font-size:.96rem;color:var(--olive)}
+  .ic{width:34px;height:34px;color:var(--terracotta)}
+
+  /* paths — the core */
+  .paths{padding:18px 0 8px}
+  .section-head{text-align:center;max-width:46ch;margin:0 auto 40px}
+  .section-head .eyebrow{color:var(--olive)}
+  .section-head h2{font-family:var(--serif);font-weight:500;font-size:clamp(2rem,4vw,2.8rem);line-height:1.1;letter-spacing:-.015em}
+  .cards{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+  .pcard{background:var(--card);border:1px solid var(--greige);border-radius:20px;padding:38px 34px;box-shadow:var(--shadow);
+    display:flex;flex-direction:column;transition:.2s ease}
+  .pcard:hover{transform:translateY(-3px);box-shadow:0 2px 4px rgba(28,24,19,.06),0 18px 44px rgba(28,24,19,.1)}
+  .pcard .tag{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;font-size:.74rem;font-weight:600;
+    letter-spacing:.12em;text-transform:uppercase;padding:7px 13px;border-radius:999px;margin-bottom:20px}
+  .pcard.join .tag{background:#f2e1d8;color:var(--terracotta-deep)}
+  .pcard.build .tag{background:#eef0dd;color:var(--olive)}
+  .pcard h3{font-family:var(--serif);font-weight:500;font-size:1.7rem;line-height:1.12;margin-bottom:14px;letter-spacing:-.01em}
+  .pcard p{color:#43403a;margin-bottom:26px;flex:1}
+  .pcard .btn{align-self:flex-start}
+  .pcard.build .btn-primary{background:var(--olive)}
+  .pcard.build .btn-primary:hover{background:var(--bark-olive)}
+
+  /* philosophy — the one dark grounding band */
+  .creed{margin:78px 0;background:var(--bark);border-radius:24px;padding:64px 40px;text-align:center;position:relative;overflow:hidden}
+  .creed::after{content:"";position:absolute;inset:0;opacity:.06;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+  .creed .eyebrow{color:var(--sage-light);position:relative}
+  .creed p{font-family:var(--serif);font-weight:400;font-size:clamp(1.5rem,3.4vw,2.2rem);line-height:1.4;
+    color:var(--cream);max-width:24ch;margin:0 auto;position:relative}
+  .creed p em{font-style:italic;color:var(--sage-light)}
+
+  /* closing */
+  .closing{text-align:center;padding:10px 0 80px}
+  .closing h2{font-family:var(--serif);font-weight:500;font-size:clamp(1.9rem,4vw,2.6rem);margin-bottom:14px;letter-spacing:-.015em}
+  .closing p{color:var(--olive);margin-bottom:30px}
+  .closing .hero-cta{justify-content:center}
+
+  footer{border-top:1px solid var(--greige);padding:34px 0 50px}
+  .foot{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--olive);font-size:.85rem}
+  .foot .mark{font-size:1.05rem}
+
+  /* staggered load reveal */
+  .reveal{opacity:0;transform:translateY(18px);animation:rise .85s cubic-bezier(.2,.7,.2,1) forwards}
+  @keyframes rise{to{opacity:1;transform:none}}
+  .d1{animation-delay:.05s}.d2{animation-delay:.16s}.d3{animation-delay:.27s}.d4{animation-delay:.38s}.d5{animation-delay:.5s}
+
+  @media (max-width:760px){
+    .hero{grid-template-columns:1fr;padding:48px 0 30px}
+    .botanical{order:-1;max-width:200px}
+    .strip{grid-template-columns:1fr;gap:30px}
+    .cards{grid-template-columns:1fr}
+    .nav-cta .btn-outline{display:none}
+    .creed{margin:54px 0;padding:48px 26px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important}
+    .reveal{opacity:1;transform:none}
+    html{scroll-behavior:auto}
+  }
+</style>
+</head>
+<body>
+
+<!-- atmosphere: faint topographic contours -->
+<div class="bg" aria-hidden="true">
+  <svg viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" fill="none">
+    <g stroke="#A6A269" stroke-width="1.1" opacity="0.55">
+      <path d="M-50 250 C 250 180, 500 320, 760 230 S 1250 160, 1300 250"/>
+      <path d="M-50 320 C 250 250, 520 390, 770 300 S 1250 230, 1300 320"/>
+      <path d="M-50 410 C 280 330, 540 470, 800 380 S 1250 320, 1300 410"/>
+      <path d="M-50 520 C 260 440, 560 590, 820 480 S 1250 430, 1300 520"/>
+      <path d="M-50 640 C 300 560, 580 700, 840 600 S 1250 560, 1300 640"/>
+    </g>
+    <g stroke="#B0552F" stroke-width="1.1" opacity="0.28">
+      <path d="M-50 285 C 250 215, 510 355, 765 265 S 1250 195, 1300 285"/>
+      <path d="M-50 465 C 270 385, 550 525, 810 430 S 1250 375, 1300 465"/>
+    </g>
+  </svg>
+</div>
+<div class="grain" aria-hidden="true"></div>
+
+<div class="wrap">
+  <header>
+    <nav class="nav reveal d1">
+      <div class="mark">Common Ground<small>Apple Hill</small></div>
+      <div class="nav-cta">
+        <a href="#paths" class="btn btn-outline">Join</a>
+        <a href="#paths" class="btn btn-primary">Start an operation</a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div>
+      <p class="eyebrow reveal d1">Land stewardship, held in common</p>
+      <h1 class="reveal d2">Tend the land<br><em>in common.</em></h1>
+      <p class="lede reveal d3">A shared brain for a piece of land — one calm place that knows who's caring for it, what they're doing, and when. Join an operation that's already growing, or stand up your own.</p>
+      <div class="hero-cta reveal d4">
+        <a href="#paths" class="btn btn-primary">Join an operation</a>
+        <a href="#paths" class="btn btn-outline">Build your own</a>
+      </div>
+    </div>
+    <div class="botanical reveal d5" aria-hidden="true">
+      <!-- peony / leaf line motif echoing the brand mark -->
+      <svg viewBox="0 0 240 280" fill="none" stroke="#72693F" stroke-width="1.6" stroke-linecap="round">
+        <circle cx="120" cy="120" r="26" stroke="#B0552F" stroke-width="1.8"/>
+        <g stroke="#72693F">
+          <path d="M120 94 C 96 70, 70 78, 66 104 C 90 108, 110 104, 120 94Z"/>
+          <path d="M120 94 C 144 70, 170 78, 174 104 C 150 108, 130 104, 120 94Z"/>
+          <path d="M120 146 C 96 170, 70 162, 66 136 C 90 132, 110 136, 120 146Z"/>
+          <path d="M120 146 C 144 170, 170 162, 174 136 C 150 132, 130 136, 120 146Z"/>
+          <path d="M94 120 C 70 96, 78 70, 104 66 C 108 90, 104 110, 94 120Z"/>
+          <path d="M146 120 C 170 96, 162 70, 136 66 C 132 90, 136 110, 146 120Z"/>
+        </g>
+        <path d="M120 146 C 120 200, 118 230, 124 268" stroke="#5A471C"/>
+        <path d="M122 196 C 150 188, 168 200, 172 224 C 146 226, 128 216, 122 196Z" stroke="#A6A269"/>
+        <path d="M122 224 C 96 214, 78 226, 74 250 C 100 252, 116 244, 122 224Z" stroke="#A6A269"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- FEATURE STRIP -->
+  <section class="strip">
+    <div class="feat reveal d2">
+      <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3 3 6v15l6-3 6 3 6-3V3l-6 3-6-3Z"/><path d="M9 3v15M15 6v15"/></svg>
+      <h3>See it on the land</h3>
+      <p>An interactive map of the property. Tap a zone to see every task, tool, and observation living there.</p>
+    </div>
+    <div class="feat reveal d3">
+      <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16M4 12h16M4 19h10"/></svg>
+      <h3>One quiet feed</h3>
+      <p>Daily logs and quick updates in a single stream — a five-minute habit that becomes the land's memory.</p>
+    </div>
+    <div class="feat reveal d4">
+      <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"/></svg>
+      <h3>Held together</h3>
+      <p>Tasks, equipment, grants, and know-how in one source of truth — so nothing falls through the seasons.</p>
+    </div>
+  </section>
+
+  <!-- PATHS -->
+  <section class="paths" id="paths">
+    <div class="section-head reveal d1">
+      <p class="eyebrow">Two ways in</p>
+      <h2>Find your place on the land</h2>
+    </div>
+    <div class="cards">
+      <div class="pcard join reveal d2">
+        <span class="tag">Join an operation</span>
+        <h3>Lend your hands to land that's already being loved.</h3>
+        <p>Step into an existing operation as a steward. See the map, log your days, comment on the work, and pitch in wherever you're needed — with everything the team knows already at your fingertips.</p>
+        <a href="#" class="btn btn-primary" data-flow="join">Join an operation</a>
+      </div>
+      <div class="pcard build reveal d3">
+        <span class="tag">Build your own</span>
+        <h3>Have land of your own to tend?</h3>
+        <p>Stand up your own operation from the ground up. Map your zones, track tasks and equipment, keep grants and SOPs in one place, and invite your people to steward it alongside you.</p>
+        <a href="#" class="btn btn-primary" data-flow="create">Start your operation</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CREED -->
+  <section class="creed reveal d2">
+    <p class="eyebrow">The way we work</p>
+    <p>Witness the land. Celebrate the wins. Notice the beauty. Catch the problems early. And <em>build together.</em></p>
+  </section>
+
+  <!-- CLOSING -->
+  <section class="closing">
+    <h2 class="reveal d1">The land remembers what we tend together.</h2>
+    <p class="reveal d2">Start where you are — join a growing operation, or plant your own.</p>
+    <div class="hero-cta reveal d3">
+      <a href="#" class="btn btn-primary" data-flow="join">Join an operation</a>
+      <a href="#" class="btn btn-outline" data-flow="create">Build your own</a>
+    </div>
+  </section>
+
+  <footer>
+    <div class="foot">
+      <div class="mark">Common Ground<small>Apple Hill</small></div>
+      <div>Identity by Gossack Creative · © 2026</div>
+    </div>
+  </footer>
+</div>
+
+</body>
+</html>
