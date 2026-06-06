@@ -1,0 +1,185 @@
+@import url("https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Hanken+Grotesk:wght@400;500;600&display=swap");
+@import "tailwindcss";
+
+/*
+  Common Ground — brand system (Gossack Creative).
+  Brand palette is defined once here as hex CSS variables; shadcn's semantic
+  tokens are mapped onto them so the whole component system is themed in one
+  place. No ad-hoc hex values anywhere else in the app.
+*/
+
+:root {
+  /* --- Brand palette (authoritative, from frontend.md) --- */
+  --cream: #fffef8;
+  --card: #ffffff;
+  --ink: #1c1813;
+  --greige: #d8d3be;
+  --olive: #72693f;
+  --bark-olive: #5a471c;
+  --terracotta: #b0552f;
+  --terracotta-deep: #934324;
+  --sage: #a6a269;
+  --sage-light: #cecb7f;
+  --overdue: #a33a28;
+  --bark: #4a3522;
+  /* deep green for Business Development "approved" badge */
+  --approved: #4b5a2a;
+
+  --radius: 0.75rem; /* 12px — soft, not pill */
+
+  /* --- shadcn semantic tokens mapped onto the brand palette --- */
+  --background: var(--cream);
+  --foreground: var(--ink);
+  --card-foreground: var(--ink);
+  --popover: var(--card);
+  --popover-foreground: var(--ink);
+  --primary: var(--terracotta);
+  --primary-foreground: var(--cream);
+  --secondary: var(--sage);
+  --secondary-foreground: var(--ink); /* sage needs DARK text */
+  --muted: var(--greige);
+  --muted-foreground: var(--olive);
+  --accent: var(--sage-light);
+  --accent-foreground: var(--bark-olive); /* sage-light needs DARK text */
+  --destructive: var(--overdue);
+  --destructive-foreground: var(--cream);
+  --border: var(--greige);
+  --input: var(--greige);
+  --ring: var(--terracotta);
+}
+
+/* Expose tokens to Tailwind v4 utilities (bg-*, text-*, border-*, etc.) */
+@theme inline {
+  --font-sans: "Hanken Grotesk", system-ui, sans-serif;
+  --font-serif: "Fraunces", Georgia, serif;
+
+  /* brand colors as utilities */
+  --color-cream: var(--cream);
+  --color-ink: var(--ink);
+  --color-greige: var(--greige);
+  --color-olive: var(--olive);
+  --color-bark-olive: var(--bark-olive);
+  --color-terracotta: var(--terracotta);
+  --color-terracotta-deep: var(--terracotta-deep);
+  --color-sage: var(--sage);
+  --color-sage-light: var(--sage-light);
+  --color-overdue: var(--overdue);
+  --color-bark: var(--bark);
+  --color-approved: var(--approved);
+
+  /* shadcn semantic colors */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    font-weight: 400;
+    font-size: 16px; /* >=16px prevents iOS zoom-on-focus */
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    /* Mobile / WebView: no rubber-band on the document; scrolling lives in
+       the main content area only. */
+    overscroll-behavior: none;
+  }
+
+  /* faint paper grain — decorative only, never behind crisp text contrast */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0.025;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-serif);
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+  }
+
+  /* Mobile / WebView hard rules: nav + interactive chrome are not selectable */
+  button,
+  [role="button"],
+  nav,
+  nav a,
+  .no-select {
+    -webkit-user-select: none;
+    user-select: none;
+  }
+
+  button,
+  [role="button"],
+  a {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* Visible keyboard focus everywhere */
+  :where(a, button, [role="button"], input, select, textarea, [tabindex]):focus-visible {
+    outline: 2px solid var(--color-ring);
+    outline-offset: 2px;
+    border-radius: var(--radius-sm);
+  }
+}
+
+/* Section eyebrow — the one allowed tracked, small all-caps treatment */
+.eyebrow {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
